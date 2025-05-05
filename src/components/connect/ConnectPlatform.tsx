@@ -5,8 +5,9 @@ import { AlertCircle, Check } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/components/ui/sonner";
+import { Badge } from "@/components/ui/badge";
 
-interface ConnectPlatformProps {
+export interface ConnectPlatformProps {
   platform: string;
   icon: React.ReactNode;
   benefits: string[];
@@ -147,13 +148,3 @@ export default function ConnectPlatform({
     </div>
   );
 }
-
-export interface ConnectPlatformProps {
-  platform: string;
-  icon: React.ReactNode;
-  benefits: string[];
-  permissions: string[];
-  isConnected?: boolean;
-}
-
-import { Badge } from "@/components/ui/badge";
