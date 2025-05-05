@@ -1,22 +1,40 @@
 
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/components/ui/sonner";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const { signIn } = useAuth();
+  const { toast } = useToast();
+  const navigate = useNavigate();
+  const location = useLocation();
   
-  const handleSubmit = (e: React.FormEvent) => {
+  // Get the page user was trying to visit
+  const from = (location.state as any)?.from || "/";
+  
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, this would handle authentication
-    console.log("Login attempt:", { email, password });
-    // For demo purposes, redirect to dashboard
-    window.location.href = "/";
+    setLoading(true);
+    
+    try {
+      await signIn(email, password);
+      toast("Successfully logged in!");
+      navigate(from, { replace: true });
+    } catch (error) {
+      console.error("Login error:", error);
+      // Error is already handled in signIn function
+    } finally {
+      setLoading(false);
+    }
   };
   
   return (
@@ -48,6 +66,7 @@ export default function Login() {
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
                 required
               />
             </div>
@@ -63,12 +82,15 @@ export default function Login() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
                 required
               />
             </div>
           </CardContent>
           <CardFooter className="flex-col space-y-4">
-            <Button type="submit" className="w-full">Sign In</Button>
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? "Signing In..." : "Sign In"}
+            </Button>
             <div className="text-center text-sm">
               Don't have an account?{" "}
               <Link to="/auth/register" className="text-primary hover:underline">
@@ -88,11 +110,11 @@ export default function Login() {
             </div>
             
             <div className="flex gap-2">
-              <Button variant="outline" className="flex-1" type="button">
+              <Button variant="outline" className="flex-1" type="button" disabled={loading}>
                 <Facebook className="h-4 w-4 mr-2" />
                 Facebook
               </Button>
-              <Button variant="outline" className="flex-1" type="button">
+              <Button variant="outline" className="flex-1" type="button" disabled={loading}>
                 <Twitter className="h-4 w-4 mr-2" />
                 Twitter
               </Button>

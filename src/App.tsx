@@ -4,6 +4,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "@/contexts/AuthContext";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
 
 // Auth Pages
 import Login from "./pages/auth/Login";
@@ -31,36 +33,44 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          {/* Auth Routes */}
-          <Route path="/auth/login" element={<Login />} />
-          <Route path="/auth/register" element={<Register />} />
-          
-          {/* Main App Routes */}
-          <Route element={<AppLayout />}>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/leaderboard" element={<Leaderboard />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/settings" element={<Settings />} />
+    <AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            {/* Auth Routes - Public */}
+            <Route path="/auth/login" element={<Login />} />
+            <Route path="/auth/register" element={<Register />} />
             
-            {/* Connect Platform Routes */}
-            <Route path="/connect/instagram" element={<InstagramConnect />} />
-            <Route path="/connect/youtube" element={<YoutubeConnect />} />
-            <Route path="/connect/twitter" element={<TwitterConnect />} />
-            <Route path="/connect/facebook" element={<FacebookConnect />} />
-            <Route path="/connect/linkedin" element={<LinkedinConnect />} />
-            <Route path="/connect/twitch" element={<TwitchConnect />} />
-          </Route>
-          
-          {/* Not Found Route */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+            {/* Main App Routes - Protected */}
+            <Route 
+              element={
+                <ProtectedRoute>
+                  <AppLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/settings" element={<Settings />} />
+              
+              {/* Connect Platform Routes */}
+              <Route path="/connect/instagram" element={<InstagramConnect />} />
+              <Route path="/connect/youtube" element={<YoutubeConnect />} />
+              <Route path="/connect/twitter" element={<TwitterConnect />} />
+              <Route path="/connect/facebook" element={<FacebookConnect />} />
+              <Route path="/connect/linkedin" element={<LinkedinConnect />} />
+              <Route path="/connect/twitch" element={<TwitchConnect />} />
+            </Route>
+            
+            {/* Not Found Route */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </AuthProvider>
   </QueryClientProvider>
 );
 

@@ -1,25 +1,44 @@
 
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Facebook, Twitter } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/components/ui/sonner";
 
 export default function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [agreed, setAgreed] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const { signUp } = useAuth();
+  const { toast } = useToast();
+  const navigate = useNavigate();
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, this would handle registration
-    console.log("Registration attempt:", { name, email, password, agreed });
-    // For demo purposes, redirect to dashboard
-    window.location.href = "/";
+    if (!agreed) {
+      toast("Please agree to the terms and conditions");
+      return;
+    }
+    
+    setLoading(true);
+    try {
+      await signUp(email, password, name);
+      // We'll navigate to the login page after successful registration
+      // The toast for success is handled in the signUp function
+      navigate("/auth/login");
+    } catch (error) {
+      console.error("Registration error:", error);
+      // Error toast is handled in the signUp function
+    } finally {
+      setLoading(false);
+    }
   };
   
   return (
@@ -44,12 +63,13 @@ export default function Register() {
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Full Name</Label>
+              <Label htmlFor="name">Username</Label>
               <Input 
                 id="name" 
-                placeholder="John Doe"
+                placeholder="username"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                disabled={loading}
                 required
               />
             </div>
@@ -61,6 +81,7 @@ export default function Register() {
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
                 required
               />
             </div>
@@ -71,6 +92,7 @@ export default function Register() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
                 required
               />
               <p className="text-xs text-muted-foreground">
@@ -82,7 +104,7 @@ export default function Register() {
                 id="terms" 
                 checked={agreed}
                 onCheckedChange={(checked) => setAgreed(checked as boolean)}
-                required
+                disabled={loading}
               />
               <label htmlFor="terms" className="text-sm leading-tight">
                 I agree to the{" "}
@@ -97,8 +119,8 @@ export default function Register() {
             </div>
           </CardContent>
           <CardFooter className="flex-col space-y-4">
-            <Button type="submit" className="w-full" disabled={!agreed}>
-              Create Account
+            <Button type="submit" className="w-full" disabled={loading || !agreed}>
+              {loading ? "Creating Account..." : "Create Account"}
             </Button>
             <div className="text-center text-sm">
               Already have an account?{" "}
@@ -119,11 +141,11 @@ export default function Register() {
             </div>
             
             <div className="flex gap-2">
-              <Button variant="outline" className="flex-1" type="button">
+              <Button variant="outline" className="flex-1" type="button" disabled={loading}>
                 <Facebook className="h-4 w-4 mr-2" />
                 Facebook
               </Button>
-              <Button variant="outline" className="flex-1" type="button">
+              <Button variant="outline" className="flex-1" type="button" disabled={loading}>
                 <Twitter className="h-4 w-4 mr-2" />
                 Twitter
               </Button>
