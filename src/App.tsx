@@ -1,10 +1,31 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
+
+// Auth Pages
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+
+// Main Pages
+import Dashboard from "./pages/Dashboard";
+import Leaderboard from "./pages/Leaderboard";
+import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
+
+// Connect Pages
+import InstagramConnect from "./pages/connect/InstagramConnect";
+import YoutubeConnect from "./pages/connect/YoutubeConnect";
+import TwitterConnect from "./pages/connect/TwitterConnect";
+import FacebookConnect from "./pages/connect/FacebookConnect";
+import LinkedinConnect from "./pages/connect/LinkedinConnect";
+import TwitchConnect from "./pages/connect/TwitchConnect";
+
+// Layout
+import AppLayout from "./components/layout/AppLayout";
 
 const queryClient = new QueryClient();
 
@@ -15,8 +36,27 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          {/* Auth Routes */}
+          <Route path="/auth/login" element={<Login />} />
+          <Route path="/auth/register" element={<Register />} />
+          
+          {/* Main App Routes */}
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
+            
+            {/* Connect Platform Routes */}
+            <Route path="/connect/instagram" element={<InstagramConnect />} />
+            <Route path="/connect/youtube" element={<YoutubeConnect />} />
+            <Route path="/connect/twitter" element={<TwitterConnect />} />
+            <Route path="/connect/facebook" element={<FacebookConnect />} />
+            <Route path="/connect/linkedin" element={<LinkedinConnect />} />
+            <Route path="/connect/twitch" element={<TwitchConnect />} />
+          </Route>
+          
+          {/* Not Found Route */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
