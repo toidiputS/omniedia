@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/components/ui/sonner';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,7 +18,6 @@ export default function AdminDashboard() {
   const [users, setUsers] = useState<UserData[]>([]);
   const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState('');
-  const { toast } = useToast();
 
   useEffect(() => {
     fetchUsers();
@@ -58,8 +57,7 @@ export default function AdminDashboard() {
       setUsers(formattedUsers);
     } catch (error: any) {
       console.error('Error fetching users:', error);
-      toast({
-        title: 'Error fetching users',
+      toast('Error fetching users', {
         description: error.message,
         variant: 'destructive'
       });
@@ -70,8 +68,7 @@ export default function AdminDashboard() {
 
   const makeUserAdmin = async () => {
     if (!email) {
-      toast({
-        title: 'Error',
+      toast('Error', {
         description: 'Please enter an email address',
         variant: 'destructive'
       });
@@ -79,18 +76,24 @@ export default function AdminDashboard() {
     }
     
     try {
-      // Find user by email
-      const { data: userData, error: userError } = await supabase.auth.admin.getUserByEmail(email);
+      // Find user by ID - first get user list and find matching email
+      const { data: authUsers, error: userError } = await supabase.auth.admin.listUsers();
       
-      if (userError || !userData?.user) {
-        throw new Error(userError?.message || 'User not found');
+      if (userError) {
+        throw userError;
+      }
+      
+      const userData = authUsers?.users.find(user => user.email === email);
+      
+      if (!userData) {
+        throw new Error('User not found');
       }
       
       // Check if user is already admin
       const { data: existingRole, error: roleCheckError } = await supabase
         .from('user_roles')
         .select('*')
-        .eq('user_id', userData.user.id)
+        .eq('user_id', userData.id)
         .eq('role', 'admin')
         .maybeSingle();
       
@@ -99,8 +102,7 @@ export default function AdminDashboard() {
       }
       
       if (existingRole) {
-        toast({
-          title: 'Info',
+        toast('Info', {
           description: 'This user is already an admin'
         });
         return;
@@ -110,7 +112,7 @@ export default function AdminDashboard() {
       const { error: insertError } = await supabase
         .from('user_roles')
         .insert({
-          user_id: userData.user.id,
+          user_id: userData.id,
           role: 'admin'
         });
       
@@ -118,8 +120,7 @@ export default function AdminDashboard() {
         throw insertError;
       }
       
-      toast({
-        title: 'Success',
+      toast('Success', {
         description: `${email} is now an admin`
       });
       
@@ -129,8 +130,7 @@ export default function AdminDashboard() {
       
     } catch (error: any) {
       console.error('Error making user admin:', error);
-      toast({
-        title: 'Error',
+      toast('Error', {
         description: error.message,
         variant: 'destructive'
       });
@@ -149,8 +149,7 @@ export default function AdminDashboard() {
         throw error;
       }
       
-      toast({
-        title: 'Success',
+      toast('Success', {
         description: 'Admin role removed'
       });
       
@@ -159,8 +158,7 @@ export default function AdminDashboard() {
       
     } catch (error: any) {
       console.error('Error removing admin role:', error);
-      toast({
-        title: 'Error',
+      toast('Error', {
         description: error.message,
         variant: 'destructive'
       });
