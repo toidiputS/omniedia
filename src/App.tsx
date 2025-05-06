@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import AdminRoute from "@/components/auth/AdminRoute";
 
 // Auth Pages
 import Login from "./pages/auth/Login";
@@ -17,6 +18,9 @@ import Leaderboard from "./pages/Leaderboard";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
+
+// Admin Pages
+import AdminDashboard from "./pages/admin/Dashboard";
 
 // Connect Pages
 import InstagramConnect from "./pages/connect/InstagramConnect";
@@ -42,6 +46,18 @@ const App = () => (
             {/* Auth Routes - Public */}
             <Route path="/auth/login" element={<Login />} />
             <Route path="/auth/register" element={<Register />} />
+            
+            {/* Admin Routes - Protected and Admin Only */}
+            <Route 
+              path="/admin"
+              element={
+                <AdminRoute>
+                  <AppLayout />
+                </AdminRoute>
+              }
+            >
+              <Route path="" element={<AdminDashboard />} />
+            </Route>
             
             {/* Main App Routes - Protected */}
             <Route 

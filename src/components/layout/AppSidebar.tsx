@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { 
@@ -11,7 +12,8 @@ import {
   Facebook, 
   Linkedin, 
   Twitch, 
-  ArrowRight
+  ArrowRight,
+  ShieldCheck
 } from "lucide-react";
 import {
   Sidebar,
@@ -29,10 +31,12 @@ import {
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function AppSidebar() {
   const { pathname } = useLocation();
   const isMobile = useIsMobile();
+  const { user, isAdmin } = useAuth();
 
   const mainMenuItems = [
     {
@@ -56,6 +60,13 @@ export default function AppSidebar() {
       url: "/settings",
     },
   ];
+
+  // Admin menu item - only shown to admins
+  const adminMenuItem = {
+    title: "Admin Dashboard",
+    icon: ShieldCheck,
+    url: "/admin",
+  };
 
   const platformsItems = [
     {
@@ -124,6 +135,22 @@ export default function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
+              
+              {/* Show Admin Dashboard link only to admin users */}
+              {isAdmin && (
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === adminMenuItem.url}
+                    className="bg-gradient-to-r from-omni-purple/10 to-omni-teal/10 hover:from-omni-purple/20 hover:to-omni-teal/20"
+                  >
+                    <Link to={adminMenuItem.url} className="flex items-center gap-2">
+                      <adminMenuItem.icon className="h-4 w-4 text-primary" />
+                      <span className="font-medium">{adminMenuItem.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -165,8 +192,8 @@ export default function AppSidebar() {
               <User className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-sm font-medium">Guest User</p>
-              <p className="text-xs text-muted-foreground">Sign in to track your score</p>
+              <p className="text-sm font-medium">{user?.user_metadata?.username || 'User'}</p>
+              <p className="text-xs text-muted-foreground">{user?.email || 'Sign in to track your score'}</p>
             </div>
           </div>
         </div>
