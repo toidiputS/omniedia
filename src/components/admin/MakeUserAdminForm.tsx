@@ -32,7 +32,7 @@ export default function MakeUserAdminForm({ onSuccess }: MakeUserAdminFormProps)
         throw userError;
       }
       
-      const userData = authUsers?.users.find(user => user.email === email);
+      const userData = authUsers?.users.find(user => user.email?.toLowerCase() === email.toLowerCase());
       
       if (!userData) {
         throw new Error('User not found');

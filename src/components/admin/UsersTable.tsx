@@ -51,8 +51,10 @@ export default function UsersTable({ users, loading, onSuccess }: UsersTableProp
     }
   };
 
-  const makeUserAdmin = async (email: string) => {
+  const makeUserAdmin = async (userEmail: string) => {
     try {
+      setProcessingUserId(userEmail);
+      
       // Find user by ID - first get user list and find matching email
       const { data: authUsers, error: userError } = await supabase.auth.admin.listUsers();
       
@@ -60,7 +62,7 @@ export default function UsersTable({ users, loading, onSuccess }: UsersTableProp
         throw userError;
       }
       
-      const userData = authUsers?.users.find(user => user.email === email);
+      const userData = authUsers?.users.find(user => user.email?.toLowerCase() === userEmail.toLowerCase());
       
       if (!userData) {
         throw new Error('User not found');
@@ -79,7 +81,7 @@ export default function UsersTable({ users, loading, onSuccess }: UsersTableProp
       }
       
       toast('Success', {
-        description: `${email} is now an admin`
+        description: `${userEmail} is now an admin`
       });
       
       // Refresh user list
@@ -89,6 +91,8 @@ export default function UsersTable({ users, loading, onSuccess }: UsersTableProp
       toast('Error', {
         description: error.message
       });
+    } finally {
+      setProcessingUserId(null);
     }
   };
 

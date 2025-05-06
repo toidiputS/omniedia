@@ -6,6 +6,7 @@ import XpProgress from "@/components/gamification/XpProgress";
 import RankBadge from "@/components/gamification/RankBadge";
 import { useUserProgress } from "@/hooks/useUserProgress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Progress } from "@/components/ui/progress";
 
 export default function Achievements() {
   const { 
