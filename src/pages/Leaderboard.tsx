@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useUserProgress, ranks } from "@/hooks/useUserProgress";
+import RankBadge from "@/components/gamification/RankBadge";
 
 interface LeaderboardUser {
   id: string;
@@ -15,6 +17,8 @@ interface LeaderboardUser {
   image?: string;
   initials: string;
   score: number;
+  arenaXp: number;
+  arenaRank: string;
   platforms: string[];
   followers: string;
   change: number;
@@ -23,6 +27,9 @@ interface LeaderboardUser {
 export default function Leaderboard() {
   const [filter, setFilter] = useState("global");
   const [search, setSearch] = useState("");
+  
+  // Get current user rank data
+  const { currentRank } = useUserProgress();
   
   // Mock leaderboard data - in a real app, this would come from an API
   const leaderboardUsers: LeaderboardUser[] = [
@@ -33,6 +40,8 @@ export default function Leaderboard() {
       image: "https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=64&h=64&fit=crop&crop=faces",
       initials: "AJ",
       score: 945,
+      arenaXp: 326000,
+      arenaRank: "Social Legend",
       platforms: ["instagram", "youtube", "twitter", "facebook", "linkedin"],
       followers: "2.4M",
       change: 2
@@ -44,6 +53,8 @@ export default function Leaderboard() {
       image: "https://images.unsplash.com/photo-1527576539890-dfa815648363?w=64&h=64&fit=crop&crop=faces",
       initials: "MG",
       score: 892,
+      arenaXp: 187500,
+      arenaRank: "Arena Champion",
       platforms: ["instagram", "youtube", "tiktok"],
       followers: "1.8M",
       change: -1
@@ -55,6 +66,8 @@ export default function Leaderboard() {
       image: "https://images.unsplash.com/photo-1582562124811-c09040d0a901?w=64&h=64&fit=crop&crop=faces",
       initials: "ST",
       score: 864,
+      arenaXp: 98750,
+      arenaRank: "Arena Champion",
       platforms: ["youtube", "twitter", "twitch"],
       followers: "1.2M",
       change: 1
@@ -65,6 +78,8 @@ export default function Leaderboard() {
       name: "Jesse Kim",
       initials: "JK",
       score: 821,
+      arenaXp: 46280,
+      arenaRank: "Stat Gladiator",
       platforms: ["instagram", "tiktok", "youtube"],
       followers: "950K",
       change: 0
@@ -75,6 +90,8 @@ export default function Leaderboard() {
       name: "Taylor Swift",
       initials: "TS",
       score: 796,
+      arenaXp: 35940,
+      arenaRank: "Stat Gladiator",
       platforms: ["instagram", "twitter", "facebook"],
       followers: "870K",
       change: -2
@@ -85,6 +102,8 @@ export default function Leaderboard() {
       name: "Jordan Patel",
       initials: "JP",
       score: 781,
+      arenaXp: 28105,
+      arenaRank: "Stat Gladiator",
       platforms: ["youtube", "twitch"],
       followers: "720K",
       change: 5
@@ -95,6 +114,8 @@ export default function Leaderboard() {
       name: "Morgan Williams",
       initials: "MW",
       score: 760,
+      arenaXp: 16780,
+      arenaRank: "Contender",
       platforms: ["instagram", "tiktok", "twitter"],
       followers: "650K",
       change: -1
@@ -105,6 +126,8 @@ export default function Leaderboard() {
       name: "You",
       initials: "YO",
       score: 745,
+      arenaXp: 6750,
+      arenaRank: currentRank.name,
       platforms: ["instagram", "youtube", "twitter"],
       followers: "214.5K",
       change: 5
@@ -117,6 +140,11 @@ export default function Leaderboard() {
         user.name.toLowerCase().includes(search.toLowerCase())
       )
     : leaderboardUsers;
+
+  // Function to get rank color
+  const getRankColor = (rankName: string) => {
+    return ranks.find(r => r.name === rankName)?.color || "";
+  };
   
   return (
     <div className="space-y-6">
@@ -178,13 +206,13 @@ export default function Leaderboard() {
             <Card className="bg-muted/50">
               <CardHeader className="py-2">
                 <CardTitle className="text-xs font-medium text-muted-foreground">
-                  Your Achievements
+                  Your Arena XP
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold">7</div>
-                <div className="text-xs text-muted-foreground">
-                  Badges earned so far
+                <div className="text-3xl font-bold">6,750</div>
+                <div className="flex mt-1">
+                  <RankBadge rank={currentRank} size="sm" />
                 </div>
               </CardContent>
             </Card>
@@ -229,8 +257,9 @@ export default function Leaderboard() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[100px]">Rank</TableHead>
+                <TableHead className="w-[80px]">Rank</TableHead>
                 <TableHead>User</TableHead>
+                <TableHead>Arena Rank</TableHead>
                 <TableHead>Platforms</TableHead>
                 <TableHead className="text-right">Followers</TableHead>
                 <TableHead className="text-right">GSS</TableHead>
@@ -263,6 +292,16 @@ export default function Leaderboard() {
                       {user.id === "curr" && (
                         <Badge variant="outline" className="ml-2">You</Badge>
                       )}
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center">
+                      <span className={getRankColor(user.arenaRank)}>
+                        {user.arenaRank}
+                      </span>
+                      <span className="text-xs text-muted-foreground ml-2">
+                        ({user.arenaXp.toLocaleString()} XP)
+                      </span>
                     </div>
                   </TableCell>
                   <TableCell>

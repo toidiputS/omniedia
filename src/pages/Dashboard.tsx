@@ -5,8 +5,14 @@ import PlatformCard from "@/components/dashboard/PlatformCard";
 import ActivityFeed from "@/components/dashboard/ActivityFeed";
 import EngagementChart from "@/components/dashboard/EngagementChart";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import XpProgress from "@/components/gamification/XpProgress";
+import RankBadge from "@/components/gamification/RankBadge";
+import DailyChallenges from "@/components/gamification/DailyChallenges";
+import { useUserProgress } from "@/hooks/useUserProgress";
 
 export default function Dashboard() {
+  const { currentXp, currentRank, nextRank, progress } = useUserProgress();
+
   return (
     <div className="space-y-6">
       <div>
@@ -38,6 +44,33 @@ export default function Dashboard() {
           score="1.2M" 
           trend={12}
         />
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="md:col-span-2">
+          <Card>
+            <CardHeader className="pb-2">
+              <div className="flex justify-between items-center">
+                <div>
+                  <CardTitle className="text-lg">Arena Progress</CardTitle>
+                  <CardDescription>Level up by earning XP through achievements and challenges</CardDescription>
+                </div>
+                <RankBadge rank={currentRank} />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <XpProgress 
+                currentXp={currentXp} 
+                currentRank={currentRank} 
+                nextRank={nextRank} 
+                progress={progress} 
+              />
+            </CardContent>
+          </Card>
+        </div>
+        <div>
+          <DailyChallenges />
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">

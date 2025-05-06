@@ -6,8 +6,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Instagram, Youtube, Twitter, Facebook, Linkedin, Pencil } from "lucide-react";
+import { useUserProgress } from "@/hooks/useUserProgress";
+import RankBadge from "@/components/gamification/RankBadge";
+import XpProgress from "@/components/gamification/XpProgress";
+import AchievementBadge from "@/components/gamification/AchievementBadge";
 
 export default function Profile() {
+  const { currentXp, currentRank, nextRank, progress, badges } = useUserProgress();
+
   const userProfile = {
     name: "Jordan Smith",
     username: "@jordansmith",
@@ -30,64 +36,7 @@ export default function Profile() {
     ],
   };
   
-  const badges = [
-    {
-      id: "1",
-      name: "Rising Star",
-      description: "Gained 10,000+ followers in a month",
-      icon: "🌟",
-      earned: true,
-    },
-    {
-      id: "2",
-      name: "Content Machine",
-      description: "Posted consistently for 30 days",
-      icon: "⚙️",
-      earned: true,
-    },
-    {
-      id: "3",
-      name: "Engagement Pro",
-      description: "Maintained 5%+ engagement for a week",
-      icon: "🔥",
-      earned: true,
-    },
-    {
-      id: "4",
-      name: "Multi-Platform",
-      description: "Connected 3+ social platforms",
-      icon: "🌐",
-      earned: true,
-    },
-    {
-      id: "5",
-      name: "Viral Creator",
-      description: "Had a post reach 100K+ views",
-      icon: "🚀",
-      earned: true,
-    },
-    {
-      id: "6",
-      name: "Top 100 Club",
-      description: "Reached top 100 on the global leaderboard",
-      icon: "🏆",
-      earned: false,
-    },
-    {
-      id: "7",
-      name: "Million View Club",
-      description: "Reached 1M+ total views across platforms",
-      icon: "👁️",
-      earned: true,
-    },
-    {
-      id: "8",
-      name: "1% Engagement Club",
-      description: "Top 1% engagement rate in your category",
-      icon: "💎",
-      earned: false,
-    },
-  ];
+  const earnedBadges = badges.filter(badge => badge.earned);
   
   const platformIcons: Record<string, any> = {
     instagram: Instagram,
@@ -137,15 +86,17 @@ export default function Profile() {
               <p className="text-sm mt-2">{userProfile.bio}</p>
             </div>
             
+            <div className="flex justify-center">
+              <RankBadge rank={currentRank} size="md" />
+            </div>
+            
             <div className="border-t pt-4">
-              <div className="flex justify-between mb-1">
-                <span className="text-sm">Level {userProfile.level}</span>
-                <span className="text-sm">{userProfile.levelProgress}%</span>
-              </div>
-              <Progress value={userProfile.levelProgress} className="h-2" />
-              <p className="text-xs text-muted-foreground mt-1">
-                {100 - userProfile.levelProgress}% to Level {userProfile.level + 1}
-              </p>
+              <XpProgress 
+                currentXp={currentXp} 
+                currentRank={currentRank} 
+                nextRank={nextRank} 
+                progress={progress} 
+              />
             </div>
             
             <div className="grid grid-cols-3 gap-2 border-t pt-4">
@@ -205,31 +156,11 @@ export default function Profile() {
               <TabsContent value="badges" className="mt-0">
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                   {badges.map((badge) => (
-                    <div
-                      key={badge.id}
-                      className={`flex flex-col items-center p-4 rounded-lg border ${
-                        badge.earned 
-                          ? "bg-card" 
-                          : "bg-muted/50 opacity-60"
-                      }`}
-                    >
-                      <div className={`text-3xl mb-2 ${!badge.earned && "grayscale"}`}>
-                        {badge.icon}
-                      </div>
-                      <h3 className="font-medium text-sm text-center">{badge.name}</h3>
-                      <p className="text-xs text-muted-foreground text-center mt-1">
-                        {badge.description}
-                      </p>
-                      {badge.earned && (
-                        <Badge variant="outline" className="mt-2">
-                          Earned
-                        </Badge>
-                      )}
-                    </div>
+                    <AchievementBadge key={badge.id} badge={badge} size="sm" />
                   ))}
                 </div>
                 <p className="text-center mt-6 text-muted-foreground text-sm">
-                  You've earned {badges.filter(b => b.earned).length} out of {badges.length} badges
+                  You've earned {earnedBadges.length} out of {badges.length} badges
                 </p>
               </TabsContent>
               <TabsContent value="stats" className="mt-0">
