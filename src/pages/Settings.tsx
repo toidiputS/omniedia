@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,24 +8,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/sonner";
-
 export default function Settings() {
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const [loading, setLoading] = useState(false);
-  
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    
+
     // Simulate API call
     setTimeout(() => {
       setLoading(false);
       toast("Profile updated successfully");
     }, 1000);
   };
-  
-  return (
-    <div className="space-y-6">
+  return <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
         <p className="text-muted-foreground">
@@ -66,21 +63,13 @@ export default function Settings() {
                       <span className="bg-muted flex items-center px-3 rounded-l-md border border-r-0">
                         @
                       </span>
-                      <Input 
-                        id="username" 
-                        defaultValue="jordansmith" 
-                        className="rounded-l-none"
-                      />
+                      <Input id="username" defaultValue="jordansmith" className="rounded-l-none" />
                     </div>
                   </div>
                   
                   <div className="grid gap-2">
                     <Label htmlFor="bio">Bio</Label>
-                    <Textarea 
-                      id="bio" 
-                      defaultValue="Digital content creator | Tech enthusiast | Photography lover" 
-                      rows={3}
-                    />
+                    <Textarea id="bio" defaultValue="Digital content creator | Tech enthusiast | Photography lover" rows={3} />
                     <p className="text-xs text-muted-foreground">
                       Brief description for your profile. Max 160 characters.
                     </p>
@@ -203,48 +192,47 @@ export default function Settings() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              {[
-                { 
-                  name: "Instagram", 
-                  connected: true, 
-                  account: "@jordansmith_photos",
-                  followers: "102.5K"
-                },
-                { 
-                  name: "YouTube", 
-                  connected: true, 
-                  account: "Jordan Smith Tech",
-                  followers: "75.3K"
-                },
-                { 
-                  name: "Twitter", 
-                  connected: true, 
-                  account: "@jordansmith",
-                  followers: "36.7K"
-                },
-                { name: "Facebook", connected: false },
-                { name: "LinkedIn", connected: false },
-                { name: "TikTok", connected: false },
-                { name: "Twitch", connected: false },
-                { name: "Pinterest", connected: false },
-              ].map((platform) => (
-                <div 
-                  key={platform.name} 
-                  className="flex items-center justify-between p-4 border rounded-lg"
-                >
+              {[{
+              name: "Instagram",
+              connected: true,
+              account: "@jordansmith_photos",
+              followers: "102.5K"
+            }, {
+              name: "YouTube",
+              connected: true,
+              account: "Jordan Smith Tech",
+              followers: "75.3K"
+            }, {
+              name: "Twitter",
+              connected: true,
+              account: "@jordansmith",
+              followers: "36.7K"
+            }, {
+              name: "Facebook",
+              connected: false
+            }, {
+              name: "LinkedIn",
+              connected: false
+            }, {
+              name: "TikTok",
+              connected: false
+            }, {
+              name: "Twitch",
+              connected: false
+            }, {
+              name: "Pinterest",
+              connected: false
+            }].map(platform => <div key={platform.name} className="flex items-center justify-between p-4 border rounded-lg">
                   <div>
                     <h3 className="font-medium">{platform.name}</h3>
-                    {platform.connected && (
-                      <div className="text-sm text-muted-foreground">
+                    {platform.connected && <div className="text-sm text-muted-foreground">
                         {platform.account} · {platform.followers} followers
-                      </div>
-                    )}
+                      </div>}
                   </div>
                   <Button variant={platform.connected ? "outline" : "default"}>
                     {platform.connected ? "Disconnect" : "Connect"}
                   </Button>
-                </div>
-              ))}
+                </div>)}
             </CardContent>
           </Card>
         </TabsContent>
@@ -360,7 +348,7 @@ export default function Settings() {
                       Use a more condensed layout
                     </p>
                   </div>
-                  <Switch />
+                  <Switch className="bg-slate-900 hover:bg-slate-800" />
                 </div>
                 
                 <div className="flex items-center justify-between">
@@ -433,6 +421,5 @@ export default function Settings() {
           </Card>
         </TabsContent>
       </Tabs>
-    </div>
-  );
+    </div>;
 }
