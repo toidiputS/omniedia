@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -6,8 +5,12 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/components/ui/sonner";
+
+interface LocationState {
+  from?: string;
+}
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -19,7 +22,7 @@ export default function Login() {
   const location = useLocation();
   
   // Get the page user was trying to visit
-  const from = (location.state as any)?.from || "/";
+  const from = (location.state as LocationState)?.from || "/";
   
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,7 +48,7 @@ export default function Login() {
             <span className="font-bold text-3xl score-gradient">O</span>
           </div>
         </div>
-        <h1 className="text-3xl font-bold mb-2">Welcome to OmniScore</h1>
+        <h1 className="text-3xl font-bold mb-2">Welcome to Omniedia</h1>
         <p className="text-muted-foreground">Your universal social analytics dashboard</p>
       </div>
       

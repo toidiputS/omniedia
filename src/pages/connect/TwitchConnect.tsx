@@ -1,4 +1,3 @@
-
 import ConnectPlatform from "@/components/connect/ConnectPlatform";
 import { Twitch } from "lucide-react";
 
@@ -19,7 +18,6 @@ export default function TwitchConnect() {
         "Access to stream data and analytics",
         "We don't request access to stream or chat on your behalf"
       ]}
-      isConnected={false}
     />
   );
 }

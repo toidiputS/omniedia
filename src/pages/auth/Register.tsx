@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Facebook, Twitter } from "lucide-react";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/components/ui/sonner";
 
 export default function Register() {
@@ -49,7 +49,7 @@ export default function Register() {
             <span className="font-bold text-3xl score-gradient">O</span>
           </div>
         </div>
-        <h1 className="text-3xl font-bold mb-2">Join OmniScore</h1>
+        <h1 className="text-3xl font-bold mb-2">Join Omniedia</h1>
         <p className="text-muted-foreground">Track your social influence across platforms</p>
       </div>
       

@@ -20,11 +20,15 @@ export default function ScoreCard({
   isMain = false
 }: ScoreCardProps) {
   return (
-    <Card className={cn(
-      "transition-all duration-300 hover:shadow-md", 
-      isMain && "border-2 border-omni-purple/50 dark:border-omni-purple/30",
-      className
-    )}>
+    <Card 
+      className={cn(
+        "transition-all duration-300 hover:shadow-md", 
+        isMain && "border-2 border-omni-purple/50 dark:border-omni-purple/30",
+        className
+      )}
+      glowVariant={isMain ? "gold" : "default"}
+      glowDisabled={false}
+    >
       <CardHeader className={cn(
         "pb-2", 
         isMain ? "space-y-0" : "space-y-0 py-3"

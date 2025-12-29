@@ -1,19 +1,40 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { GlowingEffect } from "./glowing-effect"
 
 const Card = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
+  React.HTMLAttributes<HTMLDivElement> & {
+    glow?: boolean
+    glowVariant?: "default" | "white" | "gold"
+    glowDisabled?: boolean
+  }
+>(({ className, children, glow = true, glowVariant = "default", glowDisabled = false, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
-      "rounded-lg border bg-card text-card-foreground shadow-sm",
+      "relative rounded-lg border bg-card text-card-foreground shadow-sm",
       className
     )}
     {...props}
-  />
+  >
+    {glow && (
+      <GlowingEffect
+        variant={glowVariant}
+        disabled={glowDisabled}
+        glow={true}
+        blur={0}
+        proximity={64}
+        spread={40}
+        borderWidth={2}
+        movementDuration={2}
+      />
+    )}
+    <div className="relative z-10">
+      {children}
+    </div>
+  </div>
 ))
 Card.displayName = "Card"
 

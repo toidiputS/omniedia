@@ -1,0 +1,78 @@
+/* Glowing Effect Component Styles */
+
+/* Base glowing effect container */
+.glowing-effect-container {
+  --repeating-conic-gradient-times: 5;
+  --start: 0;
+  --active: 0;
+  --blur: 0px;
+  --spread: 20;
+  --glowingeffect-border-width: 1px;
+}
+
+/* White variant gradient */
+.glowing-effect-white {
+  --gradient: repeating-conic-gradient(
+    from 236.84deg at 50% 50%,
+    var(--black),
+    var(--black) calc(25% / var(--repeating-conic-gradient-times))
+  );
+}
+
+/* Gold variant gradient */
+.glowing-effect-gold {
+  --gradient: 
+    radial-gradient(circle, #FFD700 15%, #FFA500 25%, #FFD70000 35%),
+    radial-gradient(circle at 40% 40%, #FFA500 8%, #FFD70000 18%),
+    radial-gradient(circle at 60% 60%, #FFD700 12%, #FFA50000 22%), 
+    radial-gradient(circle at 40% 60%, #FFA500 12%, #FFD70000 22%),
+    repeating-conic-gradient(
+      from 236.84deg at 50% 50%,
+      #FFD700 0%,
+      #FFA500 calc(25% / var(--repeating-conic-gradient-times)),
+      #FFD700 calc(50% / var(--repeating-conic-gradient-times)), 
+      #FFA500 calc(75% / var(--repeating-conic-gradient-times)),
+      #FFD700 calc(100% / var(--repeating-conic-gradient-times))
+    );
+}
+
+/* Default variant gradient */
+.glowing-effect-default {
+  --gradient: 
+    radial-gradient(circle, #dd7bbb 10%, #dd7bbb00 20%),
+    radial-gradient(circle at 40% 40%, #d79f1e 5%, #d79f1e00 15%),
+    radial-gradient(circle at 60% 60%, #5a922c 10%, #5a922c00 20%), 
+    radial-gradient(circle at 40% 60%, #4c7894 10%, #4c789400 20%),
+    repeating-conic-gradient(
+      from 236.84deg at 50% 50%,
+      #dd7bbb 0%,
+      #d79f1e calc(25% / var(--repeating-conic-gradient-times)),
+      #5a922c calc(50% / var(--repeating-conic-gradient-times)), 
+      #4c7894 calc(75% / var(--repeating-conic-gradient-times)),
+      #dd7bbb calc(100% / var(--repeating-conic-gradient-times))
+    );
+}
+
+/* Utility classes for dynamic values */
+.glowing-effect-blur-custom {
+  filter: blur(var(--blur));
+}
+
+/* Glow element styles */
+.glow {
+  @apply rounded-[inherit];
+}
+
+.glow::after {
+  content: "";
+  @apply rounded-[inherit] absolute;
+  inset: calc(-1 * var(--glowingeffect-border-width));
+  border: var(--glowingeffect-border-width) solid transparent;
+  background: var(--gradient);
+  background-attachment: fixed;
+  opacity: var(--active);
+  transition: opacity 300ms;
+  mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+  mask-image: linear-gradient(#0000,#0000), conic-gradient(from calc((var(--start) - var(--spread)) * 1deg), #00000000 0deg, #fff, #00000000 calc(var(--spread) * 2deg));
+}

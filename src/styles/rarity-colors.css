@@ -1,0 +1,36 @@
+/* Rarity color classes for badge indicators */
+.rarity-indicator {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.rarity-indicator.empty {
+  background-color: transparent;
+  color: currentColor;
+}
+
+.rarity-indicator.mythic {
+  background-color: #ef4444;
+  color: white;
+}
+
+.rarity-indicator.legendary {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.rarity-indicator.epic {
+  background-color: #8b5cf6;
+  color: white;
+}
+
+.rarity-indicator.rare {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.rarity-indicator.common {
+  background-color: #6b7280;
+  color: white;
+}

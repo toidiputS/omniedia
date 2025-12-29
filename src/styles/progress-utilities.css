@@ -1,0 +1,72 @@
+/* Progress bar utilities to replace inline styles */
+
+/* Base progress dynamic class */
+.progress-dynamic {
+  --progress-width: 0%;
+  width: var(--progress-width);
+}
+
+/* Progress width utilities - these can be combined with the base class */
+.progress-width-0 { --progress-width: 0% !important; }
+.progress-width-10 { --progress-width: 10% !important; }
+.progress-width-20 { --progress-width: 20% !important; }
+.progress-width-30 { --progress-width: 30% !important; }
+.progress-width-40 { --progress-width: 40% !important; }
+.progress-width-50 { --progress-width: 50% !important; }
+.progress-width-60 { --progress-width: 60% !important; }
+.progress-width-70 { --progress-width: 70% !important; }
+.progress-width-80 { --progress-width: 80% !important; }
+.progress-width-90 { --progress-width: 90% !important; }
+.progress-width-100 { --progress-width: 100% !important; }
+
+/* For more precise control, we can use CSS custom properties with data attributes */
+.progress-bar-container[data-progress] .progress-dynamic {
+  width: calc(var(--progress) * 1%);
+}
+
+/* Alternative approach using direct width classes for common percentages */
+.w-0-percent { width: 0%; }
+.w-10-percent { width: 10%; }
+.w-20-percent { width: 20%; }
+.w-30-percent { width: 30%; }
+.w-40-percent { width: 40%; }
+.w-50-percent { width: 50%; }
+.w-60-percent { width: 60%; }
+.w-70-percent { width: 70%; }
+.w-80-percent { width: 80%; }
+.w-90-percent { width: 90%; }
+.w-100-percent { width: 100%; }
+
+/* Dynamic progress bars using data attributes to replace inline styles */
+/* Platform progress classes (0-5 platforms) */
+.platform-progress[data-platform-count="0"] { width: 0%; }
+.platform-progress[data-platform-count="1"] { width: 20%; }
+.platform-progress[data-platform-count="2"] { width: 40%; }
+.platform-progress[data-platform-count="3"] { width: 60%; }
+.platform-progress[data-platform-count="4"] { width: 80%; }
+.platform-progress[data-platform-count="5"] { width: 100%; }
+
+/* Badge progress classes - handle common percentages */
+.badge-progress[data-completion-rate] {
+  --completion-rate: attr(data-completion-rate);
+  width: calc(var(--completion-rate) * 1%);
+}
+
+/* For more precise control, use utility classes for common badge progress values */
+.badge-progress-0 { width: 0%; }
+.badge-progress-10 { width: 10%; }
+.badge-progress-20 { width: 20%; }
+.badge-progress-30 { width: 30%; }
+.badge-progress-40 { width: 40%; }
+.badge-progress-50 { width: 50%; }
+.badge-progress-60 { width: 60%; }
+.badge-progress-70 { width: 70%; }
+.badge-progress-80 { width: 80%; }
+.badge-progress-90 { width: 90%; }
+.badge-progress-100 { width: 100%; }
+
+/* Followers progress - use data attribute for dynamic width calculation */
+.followers-progress[data-followers-progress] {
+  --followers-progress: attr(data-followers-progress);
+  width: calc(var(--followers-progress) * 1%);
+}

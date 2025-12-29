@@ -1,4 +1,3 @@
-
 import ConnectPlatform from "@/components/connect/ConnectPlatform";
 import { Linkedin } from "lucide-react";
 
@@ -19,7 +18,6 @@ export default function LinkedinConnect() {
         "Access to post data and engagement metrics",
         "We don't request access to post on your behalf or message your connections"
       ]}
-      isConnected={false}
     />
   );
 }

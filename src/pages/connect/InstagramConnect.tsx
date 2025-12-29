@@ -19,7 +19,6 @@ export default function InstagramConnect() {
         "Access to post data and analytics",
         "We don't request access to post on your behalf or message your followers"
       ]}
-      isConnected={true}
     />
   );
 }

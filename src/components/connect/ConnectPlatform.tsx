@@ -1,11 +1,11 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { AlertCircle, Check } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useToast } from "@/components/ui/sonner";
+import { useToast } from "@/components/ui/use-toast";
 import { Badge } from "@/components/ui/badge";
+import { useConnections } from "@/hooks/useConnections";
 
 export interface ConnectPlatformProps {
   platform: string;
@@ -20,11 +20,15 @@ export default function ConnectPlatform({
   icon,
   benefits,
   permissions,
-  isConnected = false,
+  isConnected: propIsConnected,
 }: ConnectPlatformProps) {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { isPlatformConnected, connectPlatform, disconnectPlatform, connections } = useConnections();
   const { toast } = useToast();
+  
+  const isConnected = propIsConnected !== undefined ? propIsConnected : isPlatformConnected(platform);
+  const platformData = connections.find(conn => conn.name === platform);
   
   const handleConnect = () => {
     setLoading(true);
@@ -33,11 +37,14 @@ export default function ConnectPlatform({
     setTimeout(() => {
       setLoading(false);
       if (isConnected) {
-        toast("Account disconnected successfully");
+        disconnectPlatform(platform);
+        toast({ title: "Account disconnected successfully" });
       } else {
-        toast("Account connected successfully");
+        // Simulate connecting with sample data
+        connectPlatform(platform, `@${platform.toLowerCase()}_user`, "50K", 3.5);
+        toast({ title: "Account connected successfully" });
       }
-      navigate("/");
+      // Removed navigate("/") to allow user to see the connection state change
     }, 1500);
   };
   
@@ -100,28 +107,37 @@ export default function ConnectPlatform({
             </>
           )}
           
-          {isConnected && (
+          {isConnected && platformData && (
             <div className="bg-muted/50 p-4 rounded-lg">
               <div className="flex justify-between">
                 <div>
                   <h3 className="font-medium">Connected Account</h3>
-                  <p className="text-sm text-muted-foreground">@jordansmith_photos</p>
+                  <p className="text-sm text-muted-foreground">{platformData.account}</p>
                 </div>
                 <Badge variant="outline" className="bg-green-500/10 text-green-600">Active</Badge>
               </div>
               <div className="mt-4 space-y-2">
                 <div className="flex justify-between">
                   <span className="text-sm">Last synced</span>
-                  <span className="text-sm font-medium">10 minutes ago</span>
+                  <span className="text-sm font-medium">
+                    {platformData.lastSync 
+                      ? `${Math.floor((Date.now() - platformData.lastSync.getTime()) / 60000)} minutes ago`
+                      : 'Never'
+                    }
+                  </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-sm">Followers</span>
-                  <span className="text-sm font-medium">102.5K</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-sm">Engagement Rate</span>
-                  <span className="text-sm font-medium">4.8%</span>
-                </div>
+                {platformData.followers && (
+                  <div className="flex justify-between">
+                    <span className="text-sm">Followers</span>
+                    <span className="text-sm font-medium">{platformData.followers}</span>
+                  </div>
+                )}
+                {platformData.engagement && (
+                  <div className="flex justify-between">
+                    <span className="text-sm">Engagement Rate</span>
+                    <span className="text-sm font-medium">{platformData.engagement}%</span>
+                  </div>
+                )}
               </div>
             </div>
           )}

@@ -1,0 +1,378 @@
+/* Layout Mode Styles - Compact and Detailed */
+
+/* Detailed Mode Styles */
+.detailed-mode {
+  --spacing-unit: 1.5rem;
+}
+
+/* Increase spacing in detailed mode */
+.detailed-mode .space-y-1 > * + * {
+  margin-top: calc(var(--spacing-unit) * 0.25);
+}
+
+.detailed-mode .space-y-2 > * + * {
+  margin-top: calc(var(--spacing-unit) * 0.5);
+}
+
+.detailed-mode .space-y-3 > * + * {
+  margin-top: calc(var(--spacing-unit) * 0.75);
+}
+
+.detailed-mode .space-y-4 > * + * {
+  margin-top: var(--spacing-unit);
+}
+
+.detailed-mode .space-y-6 > * + * {
+  margin-top: calc(var(--spacing-unit) * 1.5);
+}
+
+.detailed-mode .space-y-8 > * + * {
+  margin-top: calc(var(--spacing-unit) * 2);
+}
+
+.detailed-mode .space-x-1 > * + * {
+  margin-left: calc(var(--spacing-unit) * 0.25);
+}
+
+.detailed-mode .space-x-2 > * + * {
+  margin-left: calc(var(--spacing-unit) * 0.5);
+}
+
+.detailed-mode .space-x-3 > * + * {
+  margin-left: calc(var(--spacing-unit) * 0.75);
+}
+
+.detailed-mode .space-x-4 > * + * {
+  margin-left: var(--spacing-unit);
+}
+
+.detailed-mode .space-x-6 > * + * {
+  margin-left: calc(var(--spacing-unit) * 1.5);
+}
+
+.detailed-mode .space-x-8 > * + * {
+  margin-left: calc(var(--spacing-unit) * 2);
+}
+
+/* Increase padding and margins in detailed mode */
+.detailed-mode .p-1 {
+  padding: calc(0.25rem * 1.5);
+}
+
+.detailed-mode .p-2 {
+  padding: calc(0.5rem * 1.5);
+}
+
+.detailed-mode .p-3 {
+  padding: calc(0.75rem * 1.5);
+}
+
+.detailed-mode .p-4 {
+  padding: calc(1rem * 1.5);
+}
+
+.detailed-mode .p-6 {
+  padding: calc(1.5rem * 1.5);
+}
+
+.detailed-mode .p-8 {
+  padding: calc(2rem * 1.5);
+}
+
+.detailed-mode .px-4 {
+  padding-left: calc(1rem * 1.5);
+  padding-right: calc(1rem * 1.5);
+}
+
+.detailed-mode .py-4 {
+  padding-top: calc(1rem * 1.5);
+  padding-bottom: calc(1rem * 1.5);
+}
+
+.detailed-mode .m-1 {
+  margin: calc(0.25rem * 1.5);
+}
+
+.detailed-mode .m-2 {
+  margin: calc(0.5rem * 1.5);
+}
+
+.detailed-mode .m-3 {
+  margin: calc(0.75rem * 1.5);
+}
+
+.detailed-mode .m-4 {
+  margin: calc(1rem * 1.5);
+}
+
+.detailed-mode .m-6 {
+  margin: calc(1.5rem * 1.5);
+}
+
+.detailed-mode .m-8 {
+  margin: calc(2rem * 1.5);
+}
+
+/* Increase font sizes slightly in detailed mode */
+.detailed-mode .text-3xl {
+  font-size: calc(1.875rem * 1.1);
+}
+
+.detailed-mode .text-2xl {
+  font-size: calc(1.5rem * 1.1);
+}
+
+.detailed-mode .text-xl {
+  font-size: calc(1.25rem * 1.1);
+}
+
+.detailed-mode .text-lg {
+  font-size: calc(1.125rem * 1.1);
+}
+
+/* Increase button sizes in detailed mode */
+.detailed-mode .h-10 {
+  height: calc(2.5rem * 1.1);
+}
+
+.detailed-mode .h-8 {
+  height: calc(2rem * 1.1);
+}
+
+.detailed-mode .px-4 {
+  padding-left: calc(1rem * 1.1);
+  padding-right: calc(1rem * 1.1);
+}
+
+.detailed-mode .py-2 {
+  padding-top: calc(0.5rem * 1.1);
+  padding-bottom: calc(0.5rem * 1.1);
+}
+
+/* Increase input heights in detailed mode */
+.detailed-mode input[type="text"],
+.detailed-mode input[type="email"],
+.detailed-mode input[type="url"],
+.detailed-mode input[type="password"],
+.detailed-mode textarea,
+.detailed-mode select {
+  padding-top: calc(0.5rem * 1.2);
+  padding-bottom: calc(0.5rem * 1.2);
+  min-height: calc(2.5rem * 1.1);
+}
+
+/* Increase card padding in detailed mode */
+.detailed-mode .card {
+  padding: calc(1.5rem * 1.3);
+}
+
+.detailed-mode .card-content {
+  padding: calc(1.5rem * 1.3);
+}
+
+.detailed-mode .card-header {
+  padding: calc(1.5rem * 1.3) calc(1.5rem * 1.3) 0;
+}
+
+/* Increase tab sizes in detailed mode */
+.detailed-mode .tabs-list {
+  padding: calc(0.5rem * 1.3);
+}
+
+.detailed-mode .tabs-trigger {
+  padding: calc(0.5rem * 1.2) calc(0.75rem * 1.2);
+  font-size: calc(0.875rem * 1.1);
+}
+
+/* Add more line height for readability in detailed mode */
+.detailed-mode {
+  line-height: 1.7;
+}
+
+.detailed-mode p,
+.detailed-mode .text-muted-foreground {
+  line-height: 1.8;
+}
+
+/* Compact Mode Styles */
+.compact-mode {
+  --spacing-unit: 0.5rem;
+}
+
+.compact-mode .space-y-1 > * + * {
+  margin-top: calc(var(--spacing-unit) * 0.25);
+}
+
+.compact-mode .space-y-2 > * + * {
+  margin-top: calc(var(--spacing-unit) * 0.5);
+}
+
+.compact-mode .space-y-3 > * + * {
+  margin-top: calc(var(--spacing-unit) * 0.75);
+}
+
+.compact-mode .space-y-4 > * + * {
+  margin-top: var(--spacing-unit);
+}
+
+.compact-mode .space-y-6 > * + * {
+  margin-top: calc(var(--spacing-unit) * 1.5);
+}
+
+.compact-mode .space-y-8 > * + * {
+  margin-top: calc(var(--spacing-unit) * 2);
+}
+
+.compact-mode .space-x-1 > * + * {
+  margin-left: calc(var(--spacing-unit) * 0.25);
+}
+
+.compact-mode .space-x-2 > * + * {
+  margin-left: calc(var(--spacing-unit) * 0.5);
+}
+
+.compact-mode .space-x-3 > * + * {
+  margin-left: calc(var(--spacing-unit) * 0.75);
+}
+
+.compact-mode .space-x-4 > * + * {
+  margin-left: var(--spacing-unit);
+}
+
+.compact-mode .space-x-6 > * + * {
+  margin-left: calc(var(--spacing-unit) * 1.5);
+}
+
+.compact-mode .space-x-8 > * + * {
+  margin-left: calc(var(--spacing-unit) * 2);
+}
+
+/* Reduce padding and margins in compact mode */
+.compact-mode .p-1 {
+  padding: calc(0.25rem * 0.75);
+}
+
+.compact-mode .p-2 {
+  padding: calc(0.5rem * 0.75);
+}
+
+.compact-mode .p-3 {
+  padding: calc(0.75rem * 0.75);
+}
+
+.compact-mode .p-4 {
+  padding: calc(1rem * 0.75);
+}
+
+.compact-mode .p-6 {
+  padding: calc(1.5rem * 0.75);
+}
+
+.compact-mode .p-8 {
+  padding: calc(2rem * 0.75);
+}
+
+.compact-mode .px-4 {
+  padding-left: calc(1rem * 0.75);
+  padding-right: calc(1rem * 0.75);
+}
+
+.compact-mode .py-4 {
+  padding-top: calc(1rem * 0.75);
+  padding-bottom: calc(1rem * 0.75);
+}
+
+.compact-mode .m-1 {
+  margin: calc(0.25rem * 0.75);
+}
+
+.compact-mode .m-2 {
+  margin: calc(0.5rem * 0.75);
+}
+
+.compact-mode .m-3 {
+  margin: calc(0.75rem * 0.75);
+}
+
+.compact-mode .m-4 {
+  margin: calc(1rem * 0.75);
+}
+
+.compact-mode .m-6 {
+  margin: calc(1.5rem * 0.75);
+}
+
+.compact-mode .m-8 {
+  margin: calc(2rem * 0.75);
+}
+
+/* Reduce font sizes slightly in compact mode */
+.compact-mode .text-3xl {
+  font-size: calc(1.875rem * 0.9);
+}
+
+.compact-mode .text-2xl {
+  font-size: calc(1.5rem * 0.9);
+}
+
+.compact-mode .text-xl {
+  font-size: calc(1.25rem * 0.9);
+}
+
+.compact-mode .text-lg {
+  font-size: calc(1.125rem * 0.9);
+}
+
+/* Reduce button sizes */
+.compact-mode .h-10 {
+  height: calc(2.5rem * 0.9);
+}
+
+.compact-mode .h-8 {
+  height: calc(2rem * 0.9);
+}
+
+.compact-mode .px-4 {
+  padding-left: calc(1rem * 0.9);
+  padding-right: calc(1rem * 0.9);
+}
+
+.compact-mode .py-2 {
+  padding-top: calc(0.5rem * 0.9);
+  padding-bottom: calc(0.5rem * 0.9);
+}
+
+/* Reduce input heights */
+.compact-mode input[type="text"],
+.compact-mode input[type="email"],
+.compact-mode input[type="url"],
+.compact-mode input[type="password"],
+.compact-mode textarea,
+.compact-mode select {
+  padding-top: calc(0.5rem * 0.9);
+  padding-bottom: calc(0.5rem * 0.9);
+  min-height: calc(2.5rem * 0.9);
+}
+
+/* Reduce card padding */
+.compact-mode .card {
+  padding: calc(1.5rem * 0.75);
+}
+
+.compact-mode .card-content {
+  padding: calc(1.5rem * 0.75);
+}
+
+.compact-mode .card-header {
+  padding: calc(1.5rem * 0.75) calc(1.5rem * 0.75) 0;
+}
+
+/* Reduce tab sizes */
+.compact-mode .tabs-list {
+  padding: calc(0.5rem * 0.75);
+}
+
+.compact-mode .tabs-trigger {
+  padding: calc(0.5rem * 0.9) calc(0.75rem * 0.9);
+  font-size: calc(0.875rem * 0.9);
+}

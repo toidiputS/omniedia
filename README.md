@@ -1,73 +1,123 @@
-# Welcome to your Lovable project
+# Omniedia - Social Media Analytics & Gamification Platform
 
-## Project info
+A comprehensive social media analytics platform that combines powerful performance tracking with engaging gamification elements to help content creators optimize their online presence.
 
-**URL**: https://lovable.dev/projects/1b2979f0-412b-4b3a-84ad-4652ad91a964
+## Features
 
-## How can I edit this code?
+- **Multi-Platform Analytics**: Connect and track performance across Instagram, TikTok, YouTube, Twitter, Facebook, LinkedIn, Pinterest, and Twitch
+- **Gamification System**: Earn badges, climb leaderboards, and unlock achievements based on your social media performance
+- **Real-time Dashboards**: Monitor follower growth, engagement rates, and content performance with beautiful visualizations
+- **Progress Tracking**: Set goals and track your journey toward social media milestones
+- **Rank System**: Climb through different ranks as you improve your social media presence
 
-There are several ways of editing your application.
+## Tech Stack
 
-**Use Lovable**
+- **Frontend**: React 18 with TypeScript
+- **Build Tool**: Vite
+- **UI Framework**: shadcn/ui with Radix UI components
+- **Styling**: Tailwind CSS with custom animations
+- **Charts**: Recharts for data visualization
+- **Backend**: Supabase for authentication and data storage
+- **State Management**: React Query for server state
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/1b2979f0-412b-4b3a-84ad-4652ad91a964) and start prompting.
+## Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
 
-**Use your preferred IDE**
+- Node.js (v18 or higher)
+- npm or yarn
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Installation
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+1.Clone the repository:
 
-Follow these steps:
+```bash
+git clone https://github.com/toidiputs/omniedia.git
+cd omniedia
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+2.Install dependencies:
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+```bash
+npm install
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
+3.Set up environment variables:
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+cp .env.example .env
+# Add your Supabase credentials to .env
+```
+
+4.Start the development server:
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+5.Open your browser and navigate to `http://localhost:5173`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Available Scripts
 
-**Use GitHub Codespaces**
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run build:dev` - Build for development
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Project Structure
 
-## What technologies are used for this project?
+src/
+├── components/          # Reusable UI components
+│   ├── ui/             # Base UI components (shadcn/ui)
+│   ├── auth/           # Authentication components
+│   ├── dashboard/      # Dashboard specific components
+│   ├── gamification/   # Gamification components
+│   └── layout/         # Layout components
+├── contexts/           # React contexts
+├── hooks/              # Custom React hooks
+├── pages/              # Page components
+├── styles/             # Custom CSS files
+└── lib/                # Utility functions
 
-This project is built with:
+## Key Components
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Analytics Dashboard
 
-## How can I deploy this project?
+- Real-time performance metrics
+- Multi-platform data aggregation
+- Interactive charts and graphs
+- Goal progress tracking
 
-Simply open [Lovable](https://lovable.dev/projects/1b2979f0-412b-4b3a-84ad-4652ad91a964) and click on Share -> Publish.
+### Gamification System
 
-## Can I connect a custom domain to my Lovable project?
+- Achievement badges with different rarity levels
+- XP-based progression system
+- Daily challenges and milestones
+- Leaderboard rankings
 
-Yes, you can!
+### Platform Integration
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- OAuth authentication for major social platforms
+- API integration for data fetching
+- Automated performance metrics calculation
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Support
+
+For support and questions, please open an issue on GitHub or contact the maintainers.
+
+---
+
+Built with ❤️ for the social media creator community

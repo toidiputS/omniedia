@@ -1,3 +1,6 @@
+@import './styles/compact-mode.css';
+@import './styles/rarity-colors.css';
+@import './styles/progress-utilities.css';
 
 @tailwind base;
 @tailwind components;
@@ -106,5 +109,11 @@
   
   .badge-inner {
     @apply absolute inset-0.5 rounded-full bg-card flex items-center justify-center;
+  }
+
+  /* Dynamic progress bar utility classes */
+  .progress-dynamic {
+    --progress-width: 0%;
+    width: var(--progress-width);
   }
 }
